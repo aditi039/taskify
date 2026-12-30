@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taskify — My To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+
+
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">✓</span>
+        <span>
+          <strong>Taskify</strong>
+          <small>Plan Today, Do Tomorrow~</small>
+        </span>
+      </a>
+
+      <nav class="navigation" aria-label="Task views">
+        <button class="nav-item selected" data-view="all" type="button">
+          <span>☷</span> All Tasks <b id="navAll">0</b>
+        </button>
+        <button class="nav-item" data-view="active" type="button">
+          <span>○</span> Active Tasks <b id="navActive">0</b>
+        </button>
+        <button class="nav-item" data-view="completed" type="button">
+          <span>☑</span> Completed Tasks <b id="navCompleted">0</b>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-item" data-view="important" type="button">
+          <span>☆</span> Important <b id="navImportant">0</b>
+        </button>
+        <button class="nav-item" data-view="today" type="button">
+          <span>▦</span> Today <b id="navToday">0</b>
+        </button>
+        <button class="nav-item" data-view="upcoming" type="button">
+          <span>◷</span> Upcoming <b id="navUpcoming">0</b>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <label class="theme-toggle">
+          <span>☼</span> Dark Mode
+          <input id="darkModeToggle" type="checkbox">
+          <i></i>
+        </label>
+
+        <blockquote class="quote">
+          <span>✦</span>
+          <p>“Small steps every day lead to big results.”</p>
+        </blockquote>
+      </div>
+    </aside>
+
+
+    <main class="main-content">
+
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+          <h1>My To-Do List</h1>
+          <p class="subtitle">Stay organized and get things done!</p>
+        </div>
+
+        <div class="today-card">
+          <span class="calendar-icon">▦</span>
+          <span>
+            <small>Today</small>
+            <strong id="headerDate"></strong>
+          </span>
+        </div>
+      </header>
+
+
+      <section class="stats-grid">
+        <article class="stat-card stat-blue">
+          <span class="stat-icon">▤</span>
+          <div>
+            <strong id="totalStat">0</strong>
+            <span>Total Tasks</span>
+          </div>
+        </article>
+
+        <article class="stat-card stat-green">
+          <span class="stat-icon">◌</span>
+          <div>
+            <strong id="activeStat">0</strong>
+            <span>Active Tasks</span>
+          </div>
+        </article>
+
+        <article class="stat-card stat-purple">
+          <span class="stat-icon">✓</span>
+          <div>
+            <strong id="completedStat">0</strong>
+            <span>Completed</span>
+          </div>
+        </article>
+
+        <article class="stat-card stat-orange">
+          <span class="stat-icon">★</span>
+          <div>
+            <strong id="importantStat">0</strong>
+            <span>Important</span>
+          </div>
+        </article>
+      </section>
+
+
+      <section class="add-panel">
+        <form id="taskForm" class="add-form">
+          <span class="input-symbol">☷</span>
+
+          <label class="sr-only" for="taskInput">Task name</label>
+          <input
+            id="taskInput"
+            maxlength="160"
+            placeholder="What do you want to do?"
+            autocomplete="off"
+            required
+          >
+
+          <label class="sr-only" for="taskDueDate">Due date</label>
+          <input
+            id="taskDueDate"
+            type="date"
+            aria-label="Due date"
+          >
+
+          <label class="sr-only" for="taskPriority">Task priority</label>
+          <select id="taskPriority" aria-label="Task priority">
+            <option value="low">⚑ Low</option>
+            <option value="medium" selected>⚑ Medium</option>
+            <option value="high">⚑ High</option>
+          </select>
+
+          <button class="add-button" type="submit">
+            <span>＋</span> Add Task
+          </button>
+        </form>
+
+        <p id="formMessage" class="form-message" role="status"></p>
+      </section>
+
+
+      <section class="task-controls">
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all" type="button">
+            All <span id="filterAllCount">0</span>
+          </button>
+          <button class="filter-pill" data-filter="active" type="button">
+            Active <span id="filterActiveCount">0</span>
+          </button>
+          <button class="filter-pill" data-filter="completed" type="button">
+            Completed <span id="filterCompletedCount">0</span>
+          </button>
+          <button class="filter-pill" data-filter="today" type="button">
+            Today <span id="filterTodayCount">0</span>
+          </button>
+          <button class="filter-pill" data-filter="important" type="button">
+            Important <span id="filterImportantCount">0</span>
+          </button>
+        </div>
+
+        <label class="search-box">
+          <span>⌕</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search tasks..."
+            aria-label="Search tasks"
+          >
+        </label>
+      </section>
+
+
+      <section class="tasks-panel">
+        <div class="list-heading">
+          <h2 id="listTitle">All Tasks</h2>
+          <span>Manage your day, one task at a time!</span>
+        </div>
+
+        <ul id="taskList" class="task-list"></ul>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <span class="empty-check">✓</span>
+          <h3>No tasks found</h3>
+          <p>Add a task or try changing your search or filter your tasks.</p>
+        </div>
+      </section>
+
+
+      <footer class="progress-footer">
+        <div class="progress-copy">
+          <strong id="progressSummary">0 tasks</strong>
+          <span id="remainingSummary">0 remaining</span>
+        </div>
+
+        <div
+          class="progress-track"
+          id="progressTrack"
+          role="progressbar"
+          aria-label="Task completion"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <span id="progressBar"></span>
+        </div>
+
+        <strong id="progressPercent">0% done</strong>
+
+        <button id="clearCompleted" class="clear-button" type="button" disabled>
+          ▤ Clear Completed
+        </button>
+      </footer>
+
+      <p class="storage-note">
+        Your tasks are saved automatically in this browser using LocalStorage.
+      </p>
+    </main>
+  </div>
+
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form id="editForm">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">MAKE A CHANGE</p>
+          <h2>Edit task</h2>
+        </div>
+        <button class="close-dialog" id="closeEdit" type="button">×</button>
+      </div>
+
+      <label for="editTaskInput">Task name</label>
+      <input id="editTaskInput" maxlength="160" required>
+
+      <div class="dialog-grid">
+        <div>
+          <label for="editDueDate">Due date</label>
+          <input id="editDueDate" type="date">
+        </div>
+
+        <div>
+          <label for="editPriority">Priority</label>
+          <select id="editPriority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="important-check">
+        <input id="editImportant" type="checkbox">
+        Mark as important
+      </label>
+
+      <div class="dialog-actions">
+        <button class="secondary-button" id="cancelEdit" type="button">
+          Cancel
+        </button>
+        <button class="add-button" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
